@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CashierTransaction } from './CashierTransaction.js';
-import type { TillDrawerSession } from './TillDrawerSession.js';
+import type { Isco5230SchemeEntry } from './Isco5230SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,27 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace RobotStation {
+export namespace Isco5230Receipt {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isOperational'
-    | 'lastMaintenanceAt'
-    | 'locationLabel'
-    | 'stationId'
-    | 'transactionId'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'uptimePercent'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly drawerSessions: TillDrawerSession.ObjectSet;
-    readonly station: $SingleLinkAccessor<CashierTransaction>;
+    readonly schemeEntry: $SingleLinkAccessor<Isco5230SchemeEntry>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -64,33 +70,39 @@ export namespace RobotStation {
     /**
      *   property status: active
      *
-     *   display name: 'IsOperational'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isOperational: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastMaintenanceAt'
+     *   display name: 'ReceiptId'
      */
-    readonly lastMaintenanceAt: $PropType['timestamp'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'LocationLabel'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly locationLabel: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StationId'
+     *   display name: 'RootCid'
      */
-    readonly stationId: $PropType['string'];
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TransactionId'
+     *   display name: 'SchemeEntryId'
      */
-    readonly transactionId: $PropType['string'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -100,47 +112,47 @@ export namespace RobotStation {
     /**
      *   property status: active
      *
-     *   display name: 'UptimePercent'
-     */
-    readonly uptimePercent: $PropType['double'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<RobotStation, RobotStation.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco5230Receipt, Isco5230Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof RobotStation.Props = keyof RobotStation.Props,
-  > = $Osdk.Instance<RobotStation, OPTIONS, K>;
+    K extends keyof Isco5230Receipt.Props = keyof Isco5230Receipt.Props,
+  > = $Osdk.Instance<Isco5230Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof RobotStation.Props = keyof RobotStation.Props,
+    K extends keyof Isco5230Receipt.Props = keyof Isco5230Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface RobotStation extends $ObjectTypeDefinition {
+export interface Isco5230Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'RobotStation';
-  primaryKeyApiName: 'stationId';
+  apiName: 'Isco5230Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: RobotStation.ObjectSet;
-    props: RobotStation.Props;
-    linksType: RobotStation.Links;
-    strictProps: RobotStation.StrictProps;
-    requiredProps: 'stationId';
-    apiName: 'RobotStation';
-    description: 'A physical point-of-sale-assist robot station that performs bagging, receipt printing, and till-drawer handling under actor governance.';
-    displayName: 'Robot Station';
+    objectSet: Isco5230Receipt.ObjectSet;
+    props: Isco5230Receipt.Props;
+    linksType: Isco5230Receipt.Links;
+    strictProps: Isco5230Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isco5230Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISCO-5230.';
+    displayName: 'ISCO-5230 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,19 +160,24 @@ export interface RobotStation extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      drawerSessions: $ObjectMetadata.Link<TillDrawerSession, true>;
-      station: $ObjectMetadata.Link<CashierTransaction, false>;
+      schemeEntry: $ObjectMetadata.Link<Isco5230SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'stationId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -188,33 +205,39 @@ export interface RobotStation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsOperational'
+       *   display name: 'OntologyVerificationState'
        */
-      isOperational: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastMaintenanceAt'
+       *   display name: 'ReceiptId'
        */
-      lastMaintenanceAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LocationLabel'
+       *   display name: 'RepositoryAnchorId'
        */
-      locationLabel: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StationId'
+       *   display name: 'RootCid'
        */
-      stationId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TransactionId'
+       *   display name: 'SchemeEntryId'
        */
-      transactionId: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -224,31 +247,31 @@ export interface RobotStation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'UptimePercent'
-       */
-      uptimePercent: $PropertyDef<'double', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.RobotStation';
+    rid: 'ri.Isco5230Receipt';
     status: 'ACTIVE';
-    titleProperty: 'stationId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const RobotStation = {
+export const Isco5230Receipt = {
   type: 'object',
-  apiName: 'RobotStation',
+  apiName: 'Isco5230Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'stationId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.RobotStation',
+    rid: 'ri.Isco5230Receipt',
   },
-} satisfies RobotStation & { internalDoNotUseMetadata: { rid: string } } as RobotStation;
+} satisfies Isco5230Receipt & { internalDoNotUseMetadata: { rid: string } } as Isco5230Receipt;

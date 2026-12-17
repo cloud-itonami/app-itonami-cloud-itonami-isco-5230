@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ReconciliationLedger } from './ReconciliationLedger.js';
-import type { RobotStation } from './RobotStation.js';
+import type { Isco5230ConceptNode } from './Isco5230ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,40 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace TillDrawerSession {
+export namespace Isco5230CrosswalkEdge {
   export type PropertyKeys =
-    | 'closedAt'
-    | 'closingBalance'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
-    | 'discrepancyAmount'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'openedAt'
-    | 'openingBalance'
-    | 'sessionId'
-    | 'stationId'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly sessions: ReconciliationLedger.ObjectSet;
-    readonly station: $SingleLinkAccessor<RobotStation>;
+    readonly sourceConcept: $SingleLinkAccessor<Isco5230ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ClosedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly closedAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ClosingBalance'
+     *   display name: 'ConceptNodeId'
      */
-    readonly closingBalance: $PropType['double'] | undefined;
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -59,9 +58,9 @@ export namespace TillDrawerSession {
     /**
      *   property status: active
      *
-     *   display name: 'DiscrepancyAmount'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly discrepancyAmount: $PropType['double'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -83,27 +82,33 @@ export namespace TillDrawerSession {
     /**
      *   property status: active
      *
-     *   display name: 'OpenedAt'
+     *   display name: 'MappingRelation'
      */
-    readonly openedAt: $PropType['timestamp'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OpeningBalance'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly openingBalance: $PropType['double'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SessionId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly sessionId: $PropType['string'];
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StationId'
+     *   display name: 'TargetConceptCode'
      */
-    readonly stationId: $PropType['string'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -119,35 +124,35 @@ export namespace TillDrawerSession {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<TillDrawerSession, TillDrawerSession.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco5230CrosswalkEdge, Isco5230CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof TillDrawerSession.Props = keyof TillDrawerSession.Props,
-  > = $Osdk.Instance<TillDrawerSession, OPTIONS, K>;
+    K extends keyof Isco5230CrosswalkEdge.Props = keyof Isco5230CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isco5230CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof TillDrawerSession.Props = keyof TillDrawerSession.Props,
+    K extends keyof Isco5230CrosswalkEdge.Props = keyof Isco5230CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface TillDrawerSession extends $ObjectTypeDefinition {
+export interface Isco5230CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'TillDrawerSession';
-  primaryKeyApiName: 'sessionId';
+  apiName: 'Isco5230CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: TillDrawerSession.ObjectSet;
-    props: TillDrawerSession.Props;
-    linksType: TillDrawerSession.Links;
-    strictProps: TillDrawerSession.StrictProps;
-    requiredProps: 'sessionId';
-    apiName: 'TillDrawerSession';
-    description: 'A session record tracking the physical cash drawer state during a shift, including opening balance, closing balance, and any discrepancies.';
-    displayName: 'Till Drawer Session';
+    objectSet: Isco5230CrosswalkEdge.ObjectSet;
+    props: Isco5230CrosswalkEdge.Props;
+    linksType: Isco5230CrosswalkEdge.Links;
+    strictProps: Isco5230CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isco5230CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISCO-5230 concepts to external registries.';
+    displayName: 'ISCO-5230 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,31 +160,30 @@ export interface TillDrawerSession extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      sessions: $ObjectMetadata.Link<ReconciliationLedger, true>;
-      station: $ObjectMetadata.Link<RobotStation, false>;
+      sourceConcept: $ObjectMetadata.Link<Isco5230ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'sessionId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ClosedAt'
+       *   display name: 'CanonicalTargetId'
        */
-      closedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ClosingBalance'
+       *   display name: 'ConceptNodeId'
        */
-      closingBalance: $PropertyDef<'double', 'nullable', 'single'>;
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -189,9 +193,9 @@ export interface TillDrawerSession extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DiscrepancyAmount'
+       *   display name: 'CrosswalkEdgeId'
        */
-      discrepancyAmount: $PropertyDef<'double', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -213,27 +217,33 @@ export interface TillDrawerSession extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'OpenedAt'
+       *   display name: 'MappingRelation'
        */
-      openedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OpeningBalance'
+       *   display name: 'OntologyVerificationState'
        */
-      openingBalance: $PropertyDef<'double', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SessionId'
+       *   display name: 'RepositoryAnchorId'
        */
-      sessionId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StationId'
+       *   display name: 'TargetConceptCode'
        */
-      stationId: $PropertyDef<'string', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -247,21 +257,21 @@ export interface TillDrawerSession extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.TillDrawerSession';
+    rid: 'ri.Isco5230CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'sessionId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const TillDrawerSession = {
+export const Isco5230CrosswalkEdge = {
   type: 'object',
-  apiName: 'TillDrawerSession',
+  apiName: 'Isco5230CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'sessionId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.TillDrawerSession',
+    rid: 'ri.Isco5230CrosswalkEdge',
   },
-} satisfies TillDrawerSession & { internalDoNotUseMetadata: { rid: string } } as TillDrawerSession;
+} satisfies Isco5230CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isco5230CrosswalkEdge;
